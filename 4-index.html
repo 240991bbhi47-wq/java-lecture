@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدوال في جافا | شرح تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1120; --bg2:#111a2e; --card:rgba(255,255,255,.045); --card-br:rgba(255,255,255,.09);
+  --ink:#e8eefc; --dim:#9fb0d0; --acc:#f5a524; --acc2:#2dd4bf; --ok:#34d399; --bad:#f87171;
+  --code:#0d1526; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;
+  background-image:radial-gradient(700px 400px at 85% -5%,rgba(245,165,36,.13),transparent 60%),
+  radial-gradient(800px 500px at 8% 25%,rgba(45,212,191,.10),transparent 60%),
+  radial-gradient(600px 400px at 90% 70%,rgba(129,140,248,.10),transparent 60%);}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,17,32,.75);border-bottom:1px solid var(--card-br)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:900;font-size:1.05rem;white-space:nowrap}
+.logo b{color:var(--acc)}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--dim);text-decoration:none;font-size:.82rem;font-weight:600;padding:5px 11px;border-radius:99px;white-space:nowrap;transition:.2s}
+nav .links a:hover{color:var(--ink);background:var(--card)}
+/* hero */
+.hero{padding:64px 0 40px;text-align:center}
+.hero .tag{display:inline-block;background:rgba(245,165,36,.12);color:var(--acc);border:1px solid rgba(245,165,36,.35);
+  padding:4px 16px;border-radius:99px;font-size:.82rem;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(1.7rem,5.5vw,2.7rem);font-weight:900;line-height:1.4}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);max-width:620px;margin:16px auto 0;font-size:1.02rem}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--card-br);border-radius:16px;padding:12px 22px;min-width:110px}
+.stat b{display:block;font-size:1.4rem;color:var(--acc)}
+.stat span{font-size:.8rem;color:var(--dim)}
+.cta{display:inline-block;margin-top:28px;background:linear-gradient(90deg,var(--acc),#fbbf24);color:#1a1305;font-weight:800;
+  padding:13px 36px;border-radius:99px;text-decoration:none;font-size:1rem;box-shadow:0 8px 30px rgba(245,165,36,.25);transition:.2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(245,165,36,.35)}
+/* sections */
+section{background:var(--card);border:1px solid var(--card-br);border-radius:22px;padding:26px 22px;margin:26px 0;scroll-margin-top:80px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sec-n{flex:0 0 42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--acc),#d97706);color:#1a1305;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem}
+.sec-h h2{font-size:1.25rem;font-weight:800}
+p.txt{color:var(--dim);margin:8px 0 14px}
+p.txt b,.lead b{color:var(--ink)}
+.lead{color:var(--dim);margin:8px 0 14px}
+.key{background:linear-gradient(90deg,rgba(245,165,36,.14),rgba(45,212,191,.10));border-right:4px solid var(--acc);
+  border-radius:12px;padding:13px 16px;font-weight:700;margin:14px 0}
+.note{background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.25);border-radius:14px;padding:13px 16px;margin:14px 0;font-size:.94rem}
+.note b{color:var(--acc2)}
+/* code */
+.code{background:var(--code);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 0;margin:14px 0;
+  font-family:var(--mono);font-size:.86rem;direction:ltr;overflow-x:auto}
+.cl{display:flex;padding:1px 14px;white-space:pre;border-radius:6px}
+.cl .no{width:26px;flex:0 0 26px;color:#4c5a78;user-select:none;text-align:right;margin-right:12px;font-size:.78rem;line-height:1.9}
+.cl.on{background:rgba(245,165,36,.14);box-shadow:inset 3px 0 0 var(--acc)}
+.cl.on .no{color:var(--acc)}
+/* output terminal */
+.out{background:#050a14;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;margin:14px 0;font-family:var(--mono);font-size:.86rem;direction:ltr}
+.out .t{direction:rtl;font-family:'Cairo';font-size:.75rem;color:var(--acc2);font-weight:700;margin-bottom:6px}
+.out .dimx{color:#4c5a78}
+.out.err{border-color:rgba(248,113,113,.4)}
+.out.err div{color:var(--bad)}
+/* buttons & controls */
+.btn{background:linear-gradient(90deg,var(--acc),#fbbf24);color:#1a1305;border:none;font-family:'Cairo';font-weight:800;
+  padding:9px 22px;border-radius:99px;font-size:.92rem;cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--card-br)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.ctl{margin:12px 0}
+.ctl .l{font-size:.86rem;font-weight:700;color:var(--dim);margin-bottom:7px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:var(--card);border:1px solid var(--card-br);color:var(--ink);font-family:'Cairo';font-weight:600;
+  font-size:.85rem;padding:7px 15px;border-radius:99px;cursor:pointer;transition:.15s}
+.seg button.on{background:var(--acc);color:#1a1305;border-color:var(--acc);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--acc);height:26px}
+.rv{font-family:var(--mono);color:var(--acc);font-weight:600}
+.msg{border-radius:14px;padding:12px 16px;margin:12px 0;font-size:.94rem;border:1px solid var(--card-br);background:var(--card)}
+.msg.ok{background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.35)}
+.msg.bad{background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.35)}
+.vars{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;margin:10px 0;min-height:30px}
+.var{background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);color:var(--acc2);border-radius:9px;
+  padding:3px 12px;font-family:var(--mono);font-size:.84rem}
+.eval{background:var(--code);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:13px 16px;margin:14px 0;
+  font-family:var(--mono);font-size:.95rem;direction:ltr;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eval b{color:var(--acc)}
+.dim{color:var(--dim)}
+</style>
+<style>
+/* benefits chips */
+.chips{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.chip{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--card-br);color:var(--ink);
+  font-family:'Cairo';font-weight:700;font-size:.95rem;padding:11px 15px;border-radius:13px;cursor:pointer;width:100%;text-align:right;transition:.15s}
+.chip:hover{border-color:var(--acc)}
+.chip .n{flex:0 0 26px;height:26px;border-radius:8px;background:rgba(245,165,36,.15);color:var(--acc);
+  display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800}
+.chip-d{color:var(--dim);font-size:.9rem;padding:8px 38px 4px;font-weight:400}
+/* anatomy tokens */
+.anat{display:flex;flex-wrap:wrap;gap:7px;direction:ltr;margin:14px 0}
+.tok{background:var(--code);border:1px solid rgba(255,255,255,.12);color:var(--ink);font-family:var(--mono);
+  font-size:.88rem;padding:8px 13px;border-radius:10px;cursor:pointer;transition:.15s}
+.tok:hover{border-color:var(--acc)}
+.tok.on{background:rgba(245,165,36,.18);border-color:var(--acc);color:var(--acc);font-weight:600}
+/* signatures */
+.sig{display:flex;gap:10px;align-items:center;background:var(--code);border:1px solid rgba(255,255,255,.08);
+  border-radius:11px;padding:9px 13px;margin:7px 0;font-family:var(--mono);font-size:.85rem;direction:ltr}
+.sig .no{color:#4c5a78;width:18px}
+.sig.on{border-color:var(--ok);background:rgba(52,211,153,.10)}
+/* quiz */
+.q{border:1px solid var(--card-br);border-radius:16px;padding:16px;margin:14px 0;background:rgba(255,255,255,.02)}
+.qt{display:flex;gap:10px;font-weight:800;margin-bottom:11px;font-size:.98rem}
+.qt .n{flex:0 0 26px;height:26px;border-radius:8px;background:rgba(45,212,191,.15);color:var(--acc2);
+  display:flex;align-items:center;justify-content:center;font-size:.82rem}
+.opts{display:grid;gap:7px}
+.opt{background:var(--card);border:1px solid var(--card-br);color:var(--ink);font-family:'Cairo';font-weight:600;
+  font-size:.9rem;padding:9px 14px;border-radius:11px;cursor:pointer;text-align:right;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.right{background:rgba(52,211,153,.15);border-color:var(--ok);color:var(--ok);opacity:1}
+.opt.wrong{background:rgba(248,113,113,.13);border-color:var(--bad);color:var(--bad);opacity:1}
+.scorebar{height:8px;background:var(--card);border-radius:99px;overflow:hidden;margin-top:8px}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--ok));border-radius:99px;transition:.4s}
+/* lists */
+ul.bl{list-style:none;margin:10px 0}
+ul.bl li{position:relative;padding:5px 26px 5px 0;color:var(--dim)}
+ul.bl li::before{content:'';position:absolute;right:6px;top:15px;width:8px;height:8px;border-radius:3px;background:var(--acc)}
+footer{text-align:center;color:var(--dim);font-size:.84rem;padding:34px 0 44px;border-top:1px solid var(--card-br);margin-top:34px}
+.totop{position:fixed;bottom:18px;left:18px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#1a1305;
+  border:none;font-size:1.2rem;cursor:pointer;display:none;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+@media(max-width:560px){section{padding:20px 14px}.hero{padding:44px 0 30px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo">شرح <b>جافا</b> التفاعلي</div>
+  <div class="links">
+    <a href="#s1">البداية</a><a href="#s2">يعني إيه دالة</a><a href="#s4">شكل الدالة</a><a href="#s5">خطوة بخطوة</a>
+    <a href="#s8">دوال جاهزة</a><a href="#s9">Overloading</a><a href="#s10">اختبر نفسك</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tag">المحاضرة الأولى · تطبيقات في برمجة الحاسب الآلي</div>
+  <h1>الدوال في جافا:<br><span>افهمها بإيدك</span></h1>
+  <p>شرح تفاعلي مبسط لفصل الدوال (Functions / Methods). كل جزء فيه تجربة تلعب فيها بنفسك: شغّل، امسح، غيّر القيم، وتابع التنفيذ خطوة خطوة. وفي الآخر اختبار يقيس فهمك.</p>
+  <div class="stats">
+    <div class="stat"><b>10</b><span>أقسام شرح</span></div>
+    <div class="stat"><b>12</b><span>تجربة تفاعلية</span></div>
+    <div class="stat"><b>8</b><span>أسئلة اختبار</span></div>
+  </div>
+  <a class="cta" href="#s1">ابدأ الشرح ↓</a>
+</div></header>
+
+<main class="wrap">
+
+<section id="s1">
+  <div class="sec-h"><div class="sec-n">1</div><h2>أول حاجة: برنامج جافا بيبدأ منين؟</h2></div>
+  <p class="lead">أي برنامج جافا لازم فيه كلاس واحد على الأقل، وجواه الدالة الرئيسية <span class="rv">main</span>. كل التعليمات بنكتبها جواها، وتنفيذ البرنامج بيبدأ منها.</p>
+  <div class="key">من غير main، مفيش أي جزء من البرنامج هيتنفّذ.</div>
+  <div class="code" id="c1"></div>
+  <div class="row">
+    <button class="btn" id="b1run">شغّل البرنامج</button>
+    <button class="btn ghost" id="b1t">امسح main</button>
+  </div>
+  <div id="o1"></div>
+  <div class="msg bad" id="m1" style="display:none">من غير main جافا مش عارفة تبدأ منين، فمفيش أي حاجة اتنفّذت.</div>
+</section>
+
+<section id="s2">
+  <div class="sec-h"><div class="sec-n">2</div><h2>يعني إيه دالة؟</h2></div>
+  <p class="lead">الدالة (Method أو Function) مجموعة أوامر متجمّعة تحت اسم واحد. بننادي عليها باسمها في أي مكان، فتنفّذ كل اللي جواها، وبعد ما تخلّص البرنامج بيرجع لمكان النداء. تخيّلها زي زرار على ماكينة القهوة: بتضغط مرة بس عشان تطلع الخطوات كلها.</p>
+  <div class="code" id="c2"></div>
+  <div class="row">
+    <button class="btn" id="b2call">نادي الدالة (مرة كمان)</button>
+    <button class="btn ghost" id="b2r">ابدأ من الأول</button>
+  </div>
+  <div id="o2"></div>
+  <div class="msg" id="m2"></div>
+  <p class="txt"><b>سبع مزايا للدوال (اضغط على كل واحدة):</b></p>
+  <div class="chips" id="chips"></div>
+</section>
+
+<section id="s3">
+  <div class="sec-h"><div class="sec-n">3</div><h2>الدوال نوعين</h2></div>
+  <ul class="bl">
+    <li><b style="color:var(--ink)">دوال يعرّفها المبرمج بنفسه (User-Defined):</b> بيكتبها عشان تعمل وظيفة معينة.</li>
+    <li><b style="color:var(--ink)">دوال جاهزة (Built-in):</b> متبرمجة قبل كده جوه مترجم جافا، زي الدوال الرياضية ودوال النصوص.</li>
+  </ul>
+</section>
+<section id="s4">
+  <div class="sec-h"><div class="sec-n">4</div><h2>شكل الدالة من جوه</h2></div>
+  <p class="lead">الدالة بتتكوّن من رأس (header) وجسم (body). الرأس فيه محدد الوصول، و <span class="rv">static</span>، ونوع القيمة الراجعة، والاسم، والمعاملات. أي حاجة بين مربعين [ ] في الشكل العام اختيارية.</p>
+  <p class="txt"><b>اضغط على أي جزء من الدالة عشان تعرف وظيفته:</b></p>
+  <div class="anat" id="anat"></div>
+  <div class="msg" id="anatmsg"></div>
+  <p class="txt">رأس الدالة (method header) هو كل حاجة قبل الأقواس المعقوصة، والباقي هو الجسم.</p>
+  <p class="txt"><b>محدد الوصول: مين يقدر ينادي الدالة؟</b></p>
+  <div class="ctl"><div class="l">محدد الوصول</div><div class="seg" id="segmod"></div></div>
+  <div class="ctl"><div class="l">مين بيحاول ينادي الدالة؟</div><div class="seg" id="segwhere"></div></div>
+  <div class="msg" id="accessmsg"></div>
+  <div class="note"><b>ملحوظة:</b> لو مكتبناش محدد وصول، الدالة تتشاف بس جوه الحزمة (package) بتاعة الكلاس. والوراثة هتتشرح في فصل البرمجة كائنية التوجه.</div>
+</section>
+
+<section id="s5">
+  <div class="sec-h"><div class="sec-n">5</div><h2>إزاي الدالة بتتنفّذ خطوة خطوة؟</h2></div>
+  <p class="lead">غيّر القيمتين واضغط "التالي". هتشوف البرنامج بيقفز من main للدالة، والقيم بتتخزن في المعاملات، وبعدين النتيجة بترجع.</p>
+  <div class="ctl"><div class="l">نوع الدالة</div><div class="seg" id="segkind"></div></div>
+  <div class="ctl"><div class="l">القيمة الأولى: <span class="rv" id="va">3</span></div>
+    <input type="range" id="ra" min="0" max="20" value="3"></div>
+  <div class="ctl"><div class="l">القيمة التانية: <span class="rv" id="vb">5</span></div>
+    <input type="range" id="rb" min="0" max="20" value="5"></div>
+  <div class="code" id="c5"></div>
+  <div class="vars" id="vars5"></div>
+  <div class="msg" id="say5"></div>
+  <div id="o5"></div>
+  <div class="row">
+    <button class="btn ghost" id="b5p">السابق</button>
+    <span class="dim" id="cnt5" style="font-size:.86rem"></span>
+    <button class="btn" id="b5n">التالي</button>
+  </div>
+  <div class="note"><b>القاعدة:</b> المعاملات الفعلية والشكلية لازم تتطابق في العدد والنوع والترتيب. القيمة الأولى تروح للمعامل الأول، والتانية للتاني.</div>
+</section>
+
+<section id="s6">
+  <div class="sec-h"><div class="sec-n">6</div><h2>الدوال الأربع حالات</h2></div>
+  <p class="lead">الدوال بتتقسم حسب حاجتين: بتاخد معاملات ولا لأ، وبترجّع قيمة ولا لأ. اختار وشوف الشكل.</p>
+  <div class="ctl"><div class="l">هل الدالة بتاخد معاملات؟</div><div class="seg" id="segp"></div></div>
+  <div class="ctl"><div class="l">هل الدالة بترجّع قيمة؟</div><div class="seg" id="segr"></div></div>
+  <div class="code" id="c6"></div>
+  <div class="msg" id="m6"></div>
+</section>
+
+<section id="s7">
+  <div class="sec-h"><div class="sec-n">7</div><h2>تطبيق: حساب التقدير</h2></div>
+  <div class="ctl"><div class="l">الدرجة: <span class="rv" id="vm">85</span></div>
+    <input type="range" id="rm" min="0" max="100" value="85"></div>
+  <div class="code" id="c7"></div>
+  <div class="eval" id="e7"></div>
+  <p class="txt">الشروط بتتفحص بالترتيب من فوق، وأول شرط يتحقق هو اللي بيرجّع الحرف. وفي البرنامج الكامل الدرجة بتيجي من JOptionPane كنص، فبنحوّلها لرقم بـ Integer.parseInt قبل ما نبعتها للدالة. وparseInt مش محتاجة import لأنها في java.lang اللي بتتضاف تلقائي.</p>
+</section>
+<section id="s8">
+  <div class="sec-h"><div class="sec-n">8</div><h2>الدوال الجاهزة (Built-in)</h2></div>
+  <p class="lead">بننادي الدالة الجاهزة باسم الكلاس ثم نقطة ثم اسم الدالة: <span class="rv">Class.method(parameters)</span>. مثلًا في كلاس Math.</p>
+  <div class="ctl"><div class="l">الدالة</div><div class="seg" id="segfn"></div></div>
+  <div class="ctl"><div class="l" id="lx">القيمة: <span class="rv" id="vx">9</span></div>
+    <input type="range" id="rx" min="0" max="20" value="9"></div>
+  <div class="ctl" id="cy2"><div class="l">القيمة التانية: <span class="rv" id="vy">10</span></div>
+    <input type="range" id="ry" min="-20" max="20" value="10"></div>
+  <div class="eval" id="e8"></div>
+  <div class="note" id="sinnote" style="display:none"><b>انتبه:</b> sin في جافا بتاخد الزاوية بالراديان مش بالدرجات. لو عايز جيب 30 درجة اكتب Math.sin(Math.toRadians(30)) والناتج 0.5.</div>
+  <p class="txt"><b>النرد والأرقام العشوائية:</b></p>
+  <div class="code" id="c8d"></div>
+  <div class="row"><button class="btn" id="b8roll">ارمي النرد 4 مرات</button></div>
+  <div id="o8"></div>
+  <p class="txt">كل مرة تشغّل البرنامج النتيجة بتختلف، لأن Math.random بتدّي رقم عشوائي من 0 لحد قريب من 1.</p>
+  <p class="txt"><b>أرقام عشوائية بين رقمين:</b></p>
+  <div class="ctl"><div class="l">الأصغر (min): <span class="rv" id="vmn">5</span></div>
+    <input type="range" id="rmn" min="0" max="20" value="5"></div>
+  <div class="ctl"><div class="l">الأكبر (max): <span class="rv" id="vmx">10</span></div>
+    <input type="range" id="rmx" min="0" max="20" value="10"></div>
+  <div class="eval" id="e8r"></div>
+  <div class="row"><button class="btn" id="b8rand">طلّع رقم</button></div>
+</section>
+
+<section id="s9">
+  <div class="sec-h"><div class="sec-n">9</div><h2>Method Overloading: نفس الاسم، توقيع مختلف</h2></div>
+  <p class="lead">ينفع يبقى عندنا أكتر من دالة بنفس الاسم في كلاس واحد، بشرط توقيع كل واحدة (قائمة المعاملات) يختلف في واحدة من تلات حاجات: عدد المعاملات، أو نوعها، أو ترتيب أنواعها. جافا بتختار الدالة المناسبة حسب القيم اللي بعتّها. جرّب.</p>
+  <div id="sigs"></div>
+  <div class="ctl"><div class="l">عدد القيم اللي هتبعتها</div><div class="seg" id="segn"></div></div>
+  <div id="typeselectors"></div>
+  <div class="eval" id="e9"></div>
+  <div class="msg" id="m9"></div>
+  <p class="txt"><b>ممنوع: الاختلاف في نوع القيمة الراجعة بس</b></p>
+  <div class="code" id="c9r"></div>
+  <div class="row"><button class="btn" id="b9c">جرّب تترجم الكود</button></div>
+  <div class="msg bad" id="m9c" style="display:none">Compile Error: method sum(int, int) is already defined. التوقيع (المعاملات) هو اللي بيفرّق، ونوع القيمة الراجعة لوحده مش كفاية.</div>
+</section>
+
+<section id="s10">
+  <div class="sec-h"><div class="sec-n">10</div><h2>اختبر نفسك</h2></div>
+  <div id="quiz"></div>
+  <div class="msg" id="qsum"></div>
+  <div class="scorebar"><i id="qbar" style="width:0%"></i></div>
+  <div class="row"><button class="btn ghost" id="bq">ابدأ الأسئلة من الأول</button></div>
+</section>
+
+<section>
+  <div class="sec-h"><div class="sec-n">!</div><h2>حاجات لازم تعرفها</h2></div>
+  <ul class="bl">
+    <li>الأكواد هنا بتتجرّب داخل الصفحة بمحاكاة، مش بتشغيل جافا حقيقي. الناتج مبني على نفس قواعد جافا.</li>
+    <li>في الشريحة 29 سطر تعريف B وH ناقصه كلمة double قبل H. الصح: <span class="rv">double B = 4.5, H = 6.6;</span></li>
+    <li>الشرح مبني على شرائح المحاضرة، ومترتب زي ترتيبها.</li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="wrap">
+  الدوال في جافا · المحاضرة الأولى · المصدر: شرائح محاضرة تطبيقات في برمجة الحاسب الآلي
+</div></footer>
+<button class="totop" id="totop" title="ارجع فوق">↑</button>
+<script>
+const $=id=>document.getElementById(id);
+function code(el,lines,active=[]){el.innerHTML=lines.map((l,i)=>
+ `<div class="cl${active.includes(i)?' on':''}"><span class="no">${i+1}</span><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')||' '}</span></div>`).join('');}
+function out(el,lines,title='الناتج على الشاشة',err=false){el.innerHTML=lines===null?'':
+ `<div class="out${err?' err':''}"><div class="t">${title}</div>${lines.length?lines.map(l=>`<div>${l}</div>`).join(''):'<div class="dimx">(مفيش حاجة اتطبعت)</div>'}</div>`;}
+function seg(el,opts,val,cb){el.innerHTML='';opts.forEach(([v,l])=>{const b=document.createElement('button');
+ b.textContent=l;b.className=v===val?'on':'';b.onclick=()=>cb(v);el.appendChild(b);});}
+
+/* 1: main */
+let hasMain=true,ran1=false;
+function d1(){code($('c1'),hasMain?
+ ['public class HelloWorld {','    public static void main(String[] args) {','        System.out.println("Hello, World");','    }','}']:
+ ['public class HelloWorld {','    // no main method here','}'], hasMain&&ran1?[1,2]:[]);
+ out($('o1'),ran1?(hasMain?['Hello, World']:['Error: Main method not found in class HelloWorld']):null,
+   hasMain?'الناتج على الشاشة':'خطأ',ran1&&!hasMain);
+ $('m1').style.display=ran1&&!hasMain?'':'none';
+ $('b1t').textContent=hasMain?'امسح main':'رجّع main';}
+$('b1run').onclick=()=>{ran1=true;d1();};
+$('b1t').onclick=()=>{hasMain=!hasMain;ran1=false;d1();};
+d1();
+
+/* 2: call demo */
+let n2=0;
+const lines2=['public static void DisplayMyInfo() {   // the method is defined here',
+'    System.out.println("My name is Mahmoud");','    System.out.println("I am fond of programming");','}',
+'public static void main(String[] args) {','    DisplayMyInfo();   // the method is called here','}'];
+function d2(){code($('c2'),lines2,n2>0?[5,1,2]:[]);
+ const o=[];for(let i=0;i<n2;i++)o.push('My name is Mahmoud','I am fond of programming');
+ out($('o2'),o);
+ $('m2').innerHTML=`عدد النداءات: <b>${n2}</b> | سطور الدالة اتكتبت <b>مرة واحدة</b> بس.`;}
+$('b2call').onclick=()=>{n2=Math.min(n2+1,4);d2();};
+$('b2r').onclick=()=>{n2=0;d2();};
+d2();
+const benefits=[['عدم تكرار التعليمات','بنكتب الدالة مرة، وننادي عليها كل ما نحتاجها.'],
+['البرنامج أوضح','كل دالة ليها اسم بيقولك بتعمل إيه.'],['main ما تتزحمش','main بتفضل قصيرة وسهل قراءتها.'],
+['اختبار كل جزء لوحده','لو فيه غلطة، تعرف الدالة المسؤولة بسرعة.'],
+['توفير وقت ومجهود','زي مكتبة خاصة بيك، تستخدم دوالك في برامج تانية.'],
+['تقسيم الشغل','كل مبرمج في الفريق يكتب جزء من البرنامج الكبير.'],
+['تبادل الخبرات','تنشر أجزاء يستخدمها مطورين تانيين.']];
+let chipOpen=-1;
+function dChips(){$('chips').innerHTML='';benefits.forEach((b,i)=>{const w=document.createElement('div');
+ w.innerHTML=`<button class="chip"><span class="n">${i+1}</span>${b[0]}</button>`+(chipOpen===i?`<div class="chip-d">${b[1]}</div>`:'');
+ w.querySelector('button').onclick=()=>{chipOpen=chipOpen===i?-1:i;dChips();};$('chips').appendChild(w);});}
+dChips();
+
+/* 4: anatomy */
+const parts=[['access','public','Access Specifier (محدد الوصول)','بيحدد مين يقدر يوصل للدالة من الكلاسات التانية: public أو private أو protected.'],
+['static','static','static (ثابتة)','الدالة بتاعة الكلاس نفسه مش بتاعة كائن معيّن. بننادي عليها من غير ما نعمل كائن.'],
+['ret','int','Return Type (نوع القيمة الراجعة)','نوع القيمة اللي الدالة هترجّعها. لو مبترجّعش حاجة نكتب void. ولو مش void لازم يبقى فيه return في الجسم.'],
+['name','sum1','Method Name (اسم الدالة)','الاسم اللي بننادي بيه على الدالة. اختار اسم يوضح شغلها.'],
+['params','(int n1, int n2)','Parameters (المعاملات)','القيم اللي الدالة بتستقبلها. وقت التعريف اسمها المعاملات الشكلية Formal، ووقت الاستدعاء بتبقى الفعلية Actual.'],
+['body','{ return n1 + n2; }','Method Body (جسم الدالة)','التعليمات اللي الدالة بتنفّذها. لازم فيه return لو النوع مش void.']];
+let ak='access';
+function dAnat(){$('anat').innerHTML='';parts.forEach(p=>{const b=document.createElement('button');
+ b.className='tok'+(p[0]===ak?' on':'');b.textContent=p[1];b.onclick=()=>{ak=p[0];dAnat();};$('anat').appendChild(b);});
+ const p=parts.find(x=>x[0]===ak);$('anatmsg').innerHTML=`<b>${p[2]}</b><br>${p[3]}`;}
+dAnat();
+const whereL={same:'نفس الكلاس',pkg:'كلاس تاني في نفس الحزمة',sub:'كلاس مشتق (وراثة) في حزمة تانية',other:'كلاس عادي في حزمة تانية'};
+const accessMap={public:['same','pkg','sub','other'],private:['same'],protected:['same','pkg','sub'],none:['same','pkg']};
+let mod='public',where='same';
+function dAccess(){seg($('segmod'),[['public','public'],['private','private'],['protected','protected'],['none','من غير حاجة']],mod,v=>{mod=v;dAccess();});
+ seg($('segwhere'),Object.keys(whereL).map(k=>[k,whereL[k]]),where,v=>{where=v;dAccess();});
+ const ok=accessMap[mod].includes(where);
+ $('accessmsg').className='msg '+(ok?'ok':'bad');
+ $('accessmsg').innerHTML=`${ok?'مسموح ✅':'ممنوع ❌'} ${mod==='none'?'من غير محدد وصول':mod} + ${whereL[where]}`;}
+dAccess();
+</script>
+<script>
+/* 5: stepper */
+let kind5='ret',a5=3,b5=5,i5=0;
+function steps5(){const s=a5+b5;
+ if(kind5==='ret')return{code:['public static int sum1(int n1, int n2) {','    return n1 + n2;','}',
+  'public static void main(String[] args) {',`    int s = sum1(${a5}, ${b5});`,'    System.out.println("Summation = " + s);','}'],
+  steps:[{at:[3],v:[],o:[],say:'البرنامج بيبدأ من main، زي ما اتفقنا.'},
+   {at:[4],v:[],o:[],say:`main وصلت لسطر النداء: sum1(${a5}, ${b5}). القيمتين دول هما المعاملات الفعلية.`},
+   {at:[0],v:[['n1',a5],['n2',b5]],o:[],say:`jump: البرنامج قفز لجوه الدالة. القيمة الأولى ${a5} اتخزنت في n1، والتانية ${b5} في n2 (بنفس الترتيب).`},
+   {at:[1],v:[['n1',a5],['n2',b5]],o:[],say:`الدالة بتحسب ${a5} + ${b5} = ${s} وبتعمل return للقيمة دي.`},
+   {at:[4],v:[['s',s]],o:[],say:`القيمة ${s} رجعت لمكان النداء واتخزنت في المتغير s. لاحظ: لحد دلوقتي مفيش حاجة اتطبعت.`},
+   {at:[5],v:[['s',s]],o:[`Summation = ${s}`],say:'ودلوقتي main هي اللي بتطبع.'}]};
+ return{code:['public static void sum2(int n1, int n2) {','    int tot = 0;','    tot = n1 + n2;',
+  '    System.out.println("Summation = " + tot);','}','public static void main(String[] args) {',`    sum2(${a5}, ${b5});`,'}'],
+  steps:[{at:[5],v:[],o:[],say:'البرنامج بيبدأ من main.'},
+   {at:[6],v:[],o:[],say:`main بتنادي sum2(${a5}, ${b5}).`},
+   {at:[0],v:[['n1',a5],['n2',b5]],o:[],say:`القيم اتمررت: n1 = ${a5} و n2 = ${b5}.`},
+   {at:[1],v:[['n1',a5],['n2',b5],['tot',0]],o:[],say:'اتعرّف متغير tot بقيمة 0.'},
+   {at:[2],v:[['n1',a5],['n2',b5],['tot',s]],o:[],say:`tot بقى ${s}.`},
+   {at:[3],v:[['n1',a5],['n2',b5],['tot',s]],o:[`Summation = ${s}`],say:'الدالة طبعت النتيجة بنفسها، ومرجّعتش حاجة لـ main (void).'},
+   {at:[6],v:[],o:[`Summation = ${s}`],say:'رجعنا لـ main وخلصنا. مفيش قيمة راجعة نخزنها.'}]};}
+function d5(){const{code:cd,steps}=steps5();i5=Math.min(i5,steps.length-1);const st=steps[i5];
+ seg($('segkind'),[['ret','بترجّع قيمة (sum1)'],['void','بتطبع بنفسها (sum2)']],kind5,v=>{kind5=v;i5=0;d5();});
+ $('va').textContent=a5;$('vb').textContent=b5;
+ code($('c5'),cd,st.at);
+ $('vars5').innerHTML=st.v.length?st.v.map(([n,v])=>`<span class="var">${n} = <b>${v}</b></span>`).join(''):'<span class="dim" style="font-family:var(--mono);font-size:.82rem">no variables yet</span>';
+ $('say5').innerHTML=st.say;
+ out($('o5'),st.o.length?st.o:null);
+ $('cnt5').textContent=`خطوة ${i5+1} من ${steps.length}`;}
+$('ra').oninput=e=>{a5=+e.target.value;i5=0;d5();};
+$('rb').oninput=e=>{b5=+e.target.value;i5=0;d5();};
+$('b5p').onclick=()=>{i5=Math.max(0,i5-1);d5();};
+$('b5n').onclick=()=>{i5=Math.min(steps5().steps.length-1,i5+1);d5();};
+d5();
+
+/* 6: four kinds */
+const fk={'yes-no':{c:['public void method2(int i, double j) {','    ...','}'],t:'بتاخد معاملات ومبترجّعش قيمة.'},
+'yes-yes':{c:['public int method3(int x) {','    return x * x;','}'],t:'بتاخد معاملات وبترجّع قيمة.'},
+'no-no':{c:['public void method1() {','    ...','}'],t:'مبتاخدش معاملات ومبترجّعش قيمة.'},
+'no-yes':{c:['public int method4() {','    int x = 4, y = 6;','    return x * y;','}'],t:'مبتاخدش معاملات وبترجّع قيمة.'}};
+let p6='yes',r6='no';
+function d6(){seg($('segp'),[['yes','أيوه'],['no','لأ']],p6,v=>{p6=v;d6();});
+ seg($('segr'),[['yes','أيوه (return)'],['no','لأ (void)']],r6,v=>{r6=v;d6();});
+ const k=fk[`${p6}-${r6}`];code($('c6'),k.c);
+ $('m6').innerHTML=k.t+(r6==='no'?' ملحوظة: دالة void مينفعش نخزن نتيجتها في متغير ولا نستخدمها في تعبير.':' نقدر نخزن القيمة في متغير أو نستخدمها في تعبير أو نطبعها.');}
+d6();
+
+/* 7: grade */
+let m7=85;
+const code7=["public static char CalcGrade(int m) {","    if (m >= 90) return 'A';","    else if (m >= 80) return 'B';",
+"    else if (m >= 70) return 'C';","    else if (m >= 60) return 'D';","    else return 'F';","}"];
+function d7(){const g=m7>=90?0:m7>=80?1:m7>=70?2:m7>=60?3:4;
+ $('vm').textContent=m7;code($('c7'),code7,[g+1]);
+ $('e7').innerHTML=`<span>CalcGrade(${m7})</span><b>= '${'ABCDF'[g]}'</b>`;}
+$('rm').oninput=e=>{m7=+e.target.value;d7();};
+d7();
+</script>
+<script>
+/* 8: math lab + dice */
+let fn8='sqrt',x8=9,y8=10;
+function d8(){const two=['max','min','pow'].includes(fn8);
+ seg($('segfn'),['sqrt','max','min','abs','pow','sin'].map(f=>[f,f]),fn8,v=>{fn8=v;d8();});
+ $('lx').firstChild.textContent=(two?'القيمة الأولى: ':'القيمة: ');
+ $('vx').textContent=x8;
+ $('rx').min=fn8==='sqrt'?0:-20;$('rx').max=20;
+ $('cy2').style.display=two?'':'none';
+ if(two){$('ry').min=fn8==='pow'?0:-20;$('ry').max=fn8==='pow'?6:20;$('vy').textContent=y8;}
+ const r=fn8==='sqrt'?Math.sqrt(Math.abs(x8)):fn8==='max'?Math.max(x8,y8):fn8==='min'?Math.min(x8,y8)
+   :fn8==='abs'?Math.abs(x8):fn8==='pow'?Math.pow(x8,y8):Math.sin(x8);
+ const call=two?`Math.${fn8}(${x8}, ${y8})`:`Math.${fn8}(${x8})`;
+ $('e8').innerHTML=`<span>${call}</span><b>= ${Number.isInteger(r)?r:r.toFixed(4)}</b>`;
+ $('sinnote').style.display=fn8==='sin'?'':'none';}
+$('rx').oninput=e=>{x8=+e.target.value;d8();};
+$('ry').oninput=e=>{y8=+e.target.value;d8();};
+d8();
+code($('c8d'),['for (int i = 1; i <= 4; i++) {','    int face = (int)(Math.random() * 6) + 1;','    System.out.println(i + " " + face);','}']);
+$('b8roll').onclick=()=>{out($('o8'),[1,2,3,4].map(i=>`${i} ${Math.floor(Math.random()*6)+1}`));};
+out($('o8'),[]);
+let mn8=5,mx8=10;
+function d8r(){const lo=Math.min(mn8,mx8),hi=Math.max(mn8,mx8);
+ $('vmn').textContent=mn8;$('vmx').textContent=mx8;
+ $('e8r').dataset.lo=lo;$('e8r').dataset.hi=hi;
+ $('e8r').innerHTML=`<span>(int)(Math.random() * (${hi} - ${lo} + 1)) + ${lo}</span>${$('e8r').dataset.r?`<b>= ${$('e8r').dataset.r}</b>`:''}`;}
+$('rmn').oninput=e=>{mn8=+e.target.value;$('e8r').dataset.r='';d8r();};
+$('rmx').oninput=e=>{mx8=+e.target.value;$('e8r').dataset.r='';d8r();};
+$('b8rand').onclick=()=>{const lo=+$('e8r').dataset.lo,hi=+$('e8r').dataset.hi;
+ $('e8r').dataset.r=Math.floor(Math.random()*(hi-lo+1))+lo;d8r();};
+d8r();
+
+/* 9: overloading */
+let n9=2,t9=['int','int','int'];
+const sigs=['int sum(int a, int b)','int sum(int a, int b, int c)','double sum(double a, double b)'];
+function d9(){const types=t9.slice(0,n9),allInt=types.every(x=>x==='int');
+ let pick=-1,note='';
+ if(n9===2){pick=allInt?0:2;note=allInt?'الاتنين int، فاتنفّذت النسخة الأولى بالظبط.':'فيه double، فجافا حوّلت أي int لـ double تلقائي واختارت النسخة التالتة.';}
+ else{pick=allInt?1:-1;note=allInt?'تلاتة int، فاتنفّذت النسخة التانية.':'مفيش نسخة بتلاتة معاملات double، فجافا هتديك Compile Error.';}
+ $('sigs').innerHTML=sigs.map((s,i)=>`<div class="sig${pick===i?' on':''}"><span class="no">${i+1}</span>${s}</div>`).join('');
+ seg($('segn'),[['2','2'],['3','3']],String(n9),v=>{n9=+v;d9();});
+ const ts=$('typeselectors');ts.innerHTML='';
+ types.forEach((t,i)=>{const d=document.createElement('div');d.className='ctl';
+  d.innerHTML=`<div class="l">نوع القيمة ${i+1}</div><div class="seg"></div>`;ts.appendChild(d);
+  seg(d.querySelector('.seg'),[['int','int (صحيح)'],['double','double (عشري)']],t,v=>{t9[i]=v;d9();});});
+ const args=types.map((x,i)=>x==='int'?String(3+i):`${3+i}.5`).join(', ');
+ $('e9').innerHTML=`<span>sum(${args})</span><b>${pick>=0?'→ version '+(pick+1):'→ error'}</b>`;
+ $('m9').className='msg '+(pick>=0?'ok':'bad');$('m9').textContent=note;}
+d9();
+code($('c9r'),['public static int sum(int a, int b) {','    return a + b;','}','public static double sum(int a, int b) {','    return a + b;','}']);
+let show9=false;
+$('b9c').onclick=()=>{show9=!show9;$('m9c').style.display=show9?'':'none';
+ $('b9c').textContent=show9?'إخفاء':'جرّب تترجم الكود';
+ code($('c9r'),['public static int sum(int a, int b) {','    return a + b;','}','public static double sum(int a, int b) {','    return a + b;','}'],show9?[3]:[]);};
+
+/* 10: quiz */
+const quiz=[{q:'إيه الدالة اللي بيبدأ منها تنفيذ أي برنامج جافا؟',o:['main','start','run','أول دالة مكتوبة في الملف'],a:0,why:'main. ولو مفيش main مفيش حاجة هتتنفّذ.'},
+{q:'لو الدالة مبترجّعش قيمة، بنكتب إيه مكان return type؟',o:['null','void','static','مبنكتبش حاجة'],a:1,why:'كلمة void.'},
+{q:'إيه الفرق بين المعاملات الشكلية والفعلية؟',o:['الشكلية وقت التعريف والفعلية القيم وقت الاستدعاء','الشكلية للدوال الجاهزة بس','مفيش فرق','الفعلية بتتكتب جوه main دايمًا'],a:0,why:'الشكلية (Formal) بنكتبها وقت تعريف الدالة، والفعلية (Actual) هي القيم اللي بنبعتها وقت الاستدعاء.'},
+{q:'إيه الفرق بين public وprivate؟',o:['public تتشاف من كل الكلاسات، وprivate من جوه الكلاس بس','public للمتغيرات وprivate للدوال','private أسرع في التنفيذ','مفيش فرق'],a:0,why:'public متاحة من كل الكلاسات. private متاحة بس من جوه الكلاس اللي اتعرّفت فيه.'},
+{q:'إمتى نقدر نعمل أكتر من دالة بنفس الاسم في نفس الكلاس؟',o:['لما يختلفوا في عدد المعاملات أو نوعها أو ترتيب أنواعها','لما يختلفوا في نوع القيمة الراجعة بس','مينفعش أبدًا','لما يبقوا static'],a:0,why:'ده اسمه Method Overloading، والفرق لازم يكون في توقيع الدالة.'},
+{q:'هل ينفع نعمل Overloading باختلاف نوع القيمة الراجعة بس؟',o:['أيوه','لأ، مينفعش','بس مع void','بس مع static'],a:1,why:'لأ. لازم المعاملات تختلف.'},
+{q:'الدالة getNumber من نوع int وبترجّع 50 ومفيهاش طباعة. إيه اللي يظهر لو كتبنا بس getNumber(); في main؟',o:['50','مفيش حاجة','getNumber','خطأ'],a:1,why:'القيمة 50 رجعت لمكان النداء بس، ومحدش طبعها أو خزنها.'},
+{q:'إيه ناتج Math.max(9, 10)؟',o:['9','10','19','90'],a:1,why:'max بترجّع الأكبر: 10.'}];
+let qAns=quiz.map(()=>null);
+function dQuiz(){const qz=$('quiz');qz.innerHTML='';
+ quiz.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+  let h=`<div class="qt"><span class="n">${i+1}</span>${q.q}</div><div class="opts">`;
+  q.o.forEach((o,j)=>{let c='opt';if(qAns[i]!==null){if(j===q.a)c+=' right';else if(qAns[i]===j)c+=' wrong';}
+   h+=`<button class="${c}" ${qAns[i]!==null?'disabled':''} data-q="${i}" data-o="${j}">${o}</button>`;});
+  h+='</div>';
+  if(qAns[i]!==null)h+=`<div class="msg ${qAns[i]===q.a?'ok':'bad'}">${qAns[i]===q.a?'صح ✅':'مش بالظبط ❌'} ${q.why}</div>`;
+  d.innerHTML=h;qz.appendChild(d);});
+ qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{qAns[+b.dataset.q]=+b.dataset.o;dQuiz();});
+ const done=qAns.filter(x=>x!==null).length,score=qAns.filter((x,i)=>x===quiz[i].a).length;
+ $('qsum').innerHTML=done===0?'جاوب وهتشوف نتيجتك هنا.':`جاوبت ${done} من ${quiz.length}، وصح منهم ${score}.`;
+ $('qbar').style.width=(score/quiz.length*100)+'%';}
+$('bq').onclick=()=>{qAns=quiz.map(()=>null);dQuiz();};
+dQuiz();
+
+/* to top */
+window.addEventListener('scroll',()=>{$('totop').style.display=scrollY>500?'block':'none';});
+$('totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body>
+</html>
